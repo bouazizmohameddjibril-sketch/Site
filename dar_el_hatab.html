@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#C80D0B" />
+  <title>DAR EL HATAB – دار الحطب | Wood-Fired Pizza</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo (Arabic) & Inter (Latin) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#C80D0B',
+              dark: '#8F1D1D',
+              flame: '#FF8C1A',
+              cream: '#FFFBF0',
+              sand: '#F6EDDA',
+              wood: '#2B1610',
+              border: '#E2CFA8'
+            }
+          },
+          fontFamily: {
+            ar: ['Cairo', 'sans-serif'],
+            latin: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling and base typography */
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #FFFBF0;
+      color: #2B1610;
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+    html[lang="ar"] body { font-family: 'Cairo', sans-serif; }
+    html:not([lang="ar"]) body { font-family: 'Inter', 'Cairo', sans-serif; }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F6EDDA; }
+    ::-webkit-scrollbar-thumb { background: #C80D0B; border-radius: 999px; }
+
+    /* Hide scrollbar on horizontal category tabs */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Subtle hero wood-fire glow */
+    .hero-bg {
+      background:
+        radial-gradient(circle at 50% 105%, rgba(255, 140, 26, 0.32), transparent 52%),
+        radial-gradient(circle at 15% 20%, rgba(200, 13, 11, 0.14), transparent 40%),
+        linear-gradient(155deg, #2B1610 0%, #561611 52%, #8F1D1D 100%);
+    }
+
+    /* Flame pulse animation */
+    @keyframes flamePulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255,140,26,0.45)); }
+      50% { transform: scale(1.04); filter: drop-shadow(0 0 14px rgba(255,140,26,0.75)); }
+    }
+    .flame-anim { animation: flamePulse 2.8s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-brand-cream text-brand-wood antialiased selection:bg-brand-red selection:text-white">
+
+  <!-- Toast Notification Container (No alert()) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-brand-wood text-brand-cream border border-brand-flame/60 px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold flex items-center gap-2">
+    <span class="w-2.5 h-2.5 rounded-full bg-brand-flame inline-block"></span>
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- ================= STICKY HEADER ================= -->
+  <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-border shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Brand Emblem & Name -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-11 h-11 rounded-full shrink-0 overflow-hidden bg-brand-cream border-2 border-brand-border shadow-md">
+          <img
+            src="Krem Zeminli Dar El Hatab Logosu_2.png"
+            alt="DAR EL HATAB – دار الحطب"
+            class="w-full h-full object-contain rounded-full"
+            onerror="this.onerror=null;this.src='https://placehold.co/120x120/C80D0B/FFFBF0?text=DAR+EL+HATAB';"
+          />
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <div class="font-black text-brand-red text-base tracking-tight">DAR EL HATAB</div>
+          <div class="text-xs font-semibold text-brand-wood/75" data-i18n="brandSub">دار الحطب</div>
+        </div>
+      </a>
+
+      <!-- Language Switcher Pills -->
+      <div class="flex items-center bg-brand-sand border border-brand-border rounded-full p-1 gap-0.5" role="group" aria-label="Language switcher">
+        <button onclick="setLang('ar')" data-lang-btn="ar" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all">AR</button>
+        <button onclick="setLang('fr')" data-lang-btn="fr" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all">FR</button>
+        <button onclick="setLang('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all">EN</button>
+        <button onclick="setLang('tr')" data-lang-btn="tr" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all">TR</button>
+      </div>
+
+      <!-- Actions: Admin & Cart -->
+      <div class="flex items-center gap-2">
+        <button onclick="openAdminModal()" title="Admin Panel" class="p-2.5 rounded-xl bg-brand-sand hover:bg-brand-border/60 text-brand-wood border border-brand-border transition-colors" aria-label="Admin Panel">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </button>
+
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-red hover:bg-brand-dark text-white font-bold text-sm shadow-md transition-all active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="hidden sm:inline" data-i18n="cartBtn">السلة</span>
+          <span id="cartBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1 text-xs font-black rounded-full bg-brand-flame text-brand-wood">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="top" class="hero-bg text-brand-cream relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 py-12 sm:py-16 flex flex-col items-center text-center relative z-10">
+      <!-- Large Flame Emblem -->
+      <div class="w-28 h-28 sm:w-32 sm:h-32 mb-5 flame-anim rounded-full overflow-hidden bg-brand-cream border-4 border-brand-cream/95 shadow-2xl">
+        <img
+          src="Krem Zeminli Dar El Hatab Logosu_2.png"
+          alt="DAR EL HATAB – دار الحطب"
+          class="w-full h-full object-contain rounded-full"
+          onerror="this.onerror=null;this.src='https://placehold.co/256x256/C80D0B/FFFBF0?text=DAR+EL+HATAB';"
+        />
+      </div>
+
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-flame/20 border border-brand-flame/40 text-brand-flame text-xs font-bold mb-3">
+        <span>🔥</span>
+        <span data-i18n="heroBadge">فرن الحطب الأصيل • سيدي موسى، الجزائر</span>
+      </span>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-3 text-white">
+        DAR EL HATAB – <span class="text-brand-flame">دار الحطب</span>
+      </h1>
+      <p class="text-base sm:text-xl text-brand-sand/95 max-w-2xl font-medium mb-7" data-i18n="tagline">
+        بيتزا على نار الحطب… مذاق يصنع الفرق!
+      </p>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 w-full max-w-2xl">
+        <a href="#menu" class="px-6 py-3 rounded-xl bg-brand-flame hover:bg-orange-400 text-brand-wood font-black text-sm shadow-lg transition-all active:scale-95" data-i18n="ctaMenu">
+          تصفح قائمة الطعام
+        </a>
+        <a id="heroWhatsapp" href="https://wa.me/213559749390" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition-all active:scale-95 flex items-center gap-2">
+          <span>WhatsApp</span>
+          <span dir="ltr">0559 74 93 90</span>
+        </a>
+        <a href="tel:0559749390" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition-all" dir="ltr">
+          📞 0559 74 93 90
+        </a>
+        <a href="tel:0792630603" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition-all" dir="ltr">
+          📞 0792 63 06 03
+        </a>
+      </div>
+
+      <!-- Secondary Utility Links -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-5 text-xs sm:text-sm">
+        <a id="mapLink" href="#" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-black/25 hover:bg-black/40 border border-white/15 text-brand-sand font-semibold transition-colors" data-i18n="mapBtn">
+          📍 موقعنا على الخريطة
+        </a>
+        <button onclick="saveContact()" class="px-3.5 py-2 rounded-lg bg-black/25 hover:bg-black/40 border border-white/15 text-brand-sand font-semibold transition-colors" data-i18n="saveBtn">
+          💾 حفظ جهة الاتصال
+        </button>
+        <button onclick="shareCard()" class="px-3.5 py-2 rounded-lg bg-black/25 hover:bg-black/40 border border-white/15 text-brand-sand font-semibold transition-colors" data-i18n="shareBtn">
+          🔗 مشاركة البطاقة
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES & HOURS STRIP ================= -->
+  <section class="max-w-6xl mx-auto px-4 -mt-6 relative z-20">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-white border border-brand-border rounded-2xl p-4 shadow-md flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-brand-sand flex items-center justify-center text-xl shrink-0">🍽️</div>
+        <div>
+          <div class="font-bold text-brand-wood text-sm" data-i18n="dineIn">تناول الطعام في المطعم</div>
+          <div class="text-xs text-brand-wood/65" data-i18n="dineInSub">أجواء عائلية دافئة</div>
+        </div>
+      </div>
+      <div class="bg-white border border-brand-border rounded-2xl p-4 shadow-md flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-brand-sand flex items-center justify-center text-xl shrink-0">🥡</div>
+        <div>
+          <div class="font-bold text-brand-wood text-sm" data-i18n="takeaway">طلب خارجي</div>
+          <div class="text-xs text-brand-wood/65" data-i18n="takeawaySub">جاهز وساخن</div>
+        </div>
+      </div>
+      <div class="bg-white border border-brand-border rounded-2xl p-4 shadow-md flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-brand-flame/20 flex items-center justify-center text-xl shrink-0">🛵</div>
+        <div>
+          <div class="font-bold text-brand-wood text-sm" data-i18n="delivery">توصيل إلى المنزل – 100 دج</div>
+          <div class="text-xs text-brand-red font-bold" data-i18n="deliverySub">سيدي موسى والمناطق المجاورة</div>
+        </div>
+      </div>
+      <div class="bg-white border border-brand-border rounded-2xl p-4 shadow-md flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-brand-red/10 flex items-center justify-center text-xl shrink-0">🕚</div>
+        <div>
+          <div class="font-bold text-brand-wood text-sm" data-i18n="hoursTitle">أوقات العمل</div>
+          <div class="text-xs text-brand-wood/75 font-semibold"><span data-i18n="everyday">كل أيام الأسبوع</span> • <span dir="ltr">11:00 – 23:00</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MENU SECTION ================= -->
+  <main id="menu" class="max-w-6xl mx-auto px-4 py-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-black text-brand-red" data-i18n="menuTitle">قائمة الطعام</h2>
+        <p class="text-sm text-brand-wood/70 mt-1" data-i18n="menuSub">اختر أطباقك المفضلة وأضفها إلى السلة لإرسال الطلب عبر واتساب</p>
+      </div>
+      <!-- Search Input -->
+      <div class="relative w-full md:w-72">
+        <input id="searchInput" type="search" oninput="renderMenu()" placeholder="ابحث عن بيتزا، بانوزو، تاكوس..." class="w-full pl-4 pr-10 py-2.5 rounded-xl bg-white border border-brand-border focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none text-sm font-medium transition-all" />
+        <svg class="w-4 h-4 text-brand-wood/50 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Menu Items Grid -->
+    <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Populated by JS -->
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-brand-wood text-brand-sand border-t-4 border-brand-red mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+      <!-- Brand Info -->
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-12 h-12 rounded-full overflow-hidden bg-brand-cream border-2 border-brand-flame/70 shadow-md shrink-0">
+            <img
+              src="Krem Zeminli Dar El Hatab Logosu_2.png"
+              alt="DAR EL HATAB – دار الحطب"
+              class="w-full h-full object-contain rounded-full"
+              onerror="this.onerror=null;this.src='https://placehold.co/120x120/C80D0B/FFFBF0?text=DAR+EL+HATAB';"
+            />
+          </div>
+          <h3 class="text-xl font-black text-white">DAR EL HATAB – دار الحطب</h3>
+        </div>
+        <p class="text-sm text-brand-sand/80 leading-relaxed mb-4" data-i18n="tagline">بيتزا على نار الحطب… مذاق يصنع الفرق!</p>
+        <p class="text-xs text-brand-sand/70">📍 J35P+FGV, Sidi Moussa, Algeria</p>
+        <p class="text-xs text-brand-sand/70 mt-1" dir="ltr">📞 0559 74 93 90 / 0792 63 06 03</p>
+      </div>
+
+      <!-- Social Links -->
+      <div>
+        <h4 class="font-bold text-brand-flame mb-3 text-sm" data-i18n="socialTitle">تابعنا على</h4>
+        <div class="flex flex-wrap gap-2">
+          <a href="https://www.instagram.com/dar_el_hatab_/" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-brand-red text-white text-xs font-bold transition-colors">
+            Instagram @dar_el_hatab_
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61597833579396" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-brand-red text-white text-xs font-bold transition-colors">
+            Facebook
+          </a>
+        </div>
+        <button onclick="copyLink()" class="mt-3 px-4 py-2 rounded-xl bg-brand-flame text-brand-wood text-xs font-black hover:bg-orange-400 transition-colors" data-i18n="copyBtn">
+          نسخ رابط الموقع
+        </button>
+      </div>
+
+      <!-- QR Code -->
+      <div class="md:text-end">
+        <h4 class="font-bold text-brand-flame mb-3 text-sm" data-i18n="qrTitle">امسح الرمز لفتح البطاقة</h4>
+        <div class="inline-block bg-white p-2.5 rounded-2xl shadow-lg">
+          <img id="qrImage" alt="QR Code DAR EL HATAB" width="130" height="130" class="rounded-lg" />
+        </div>
+        <p id="qrCaption" class="text-[11px] text-brand-sand/65 mt-2" data-i18n="qrCaption">مرتبط برابط الصفحة الحالية</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-xs text-brand-sand/60">
+      © 2026 DAR EL HATAB – Sidi Moussa, Algeria
+    </div>
+  </footer>
+
+  <!-- ================= SLIDE-OVER CART DRAWER ================= -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden transition-opacity" onclick="toggleCart(false)"></div>
+  <aside id="cartDrawer" class="fixed top-0 bottom-0 right-0 z-50 w-full max-w-md bg-brand-cream border-l border-brand-border shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-brand-border flex items-center justify-between bg-brand-sand">
+      <h3 class="text-lg font-black text-brand-red flex items-center gap-2">
+        <span>🛒</span>
+        <span data-i18n="cartTitle">سلة الطلبات</span>
+      </h3>
+      <button onclick="toggleCart(false)" class="p-2 rounded-xl hover:bg-brand-border/50 text-brand-wood font-bold" aria-label="Close Cart">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+      <!-- Cart Items -->
+      <div id="cartItems" class="space-y-3"></div>
+
+      <!-- Checkout Form (shown when cart has items) -->
+      <div id="checkoutSection" class="hidden pt-4 border-t border-brand-border space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-brand-wood mb-1.5" data-i18n="orderTypeLabel">نوع الطلب</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setOrderType('delivery')" data-type="delivery" class="order-type-btn py-2 px-1 rounded-xl border text-xs font-bold transition-all" data-i18n="typeDelivery">توصيل (+100)</button>
+            <button type="button" onclick="setOrderType('takeaway')" data-type="takeaway" class="order-type-btn py-2 px-1 rounded-xl border text-xs font-bold transition-all" data-i18n="typeTakeaway">طلب خارجي</button>
+            <button type="button" onclick="setOrderType('dinein')" data-type="dinein" class="order-type-btn py-2 px-1 rounded-xl border text-xs font-bold transition-all" data-i18n="typeDinein">في المطعم</button>
+          </div>
+        </div>
+
+        <input id="custName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-border text-sm outline-none focus:border-brand-red" placeholder="الاسم الكامل *" />
+        <input id="custPhone" type="tel" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-border text-sm outline-none focus:border-brand-red text-start" placeholder="رقم الهاتف (05/06/07...) *" />
+        <input id="custAddress" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-border text-sm outline-none focus:border-brand-red" placeholder="العنوان / الحي (للتوصيل) *" />
+        <textarea id="custNotes" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-border text-sm outline-none focus:border-brand-red" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+
+        <p class="text-[11px] text-brand-wood/65 bg-brand-sand/80 p-2.5 rounded-xl border border-brand-border leading-relaxed" data-i18n="privacyNote">
+          تنبيه: تُرسل بيانات طلبك مباشرة إلى WhatsApp المطعم وتُحفظ محلياً في متصفحك لمتابعة السجل.
+        </p>
+      </div>
+    </div>
+
+    <!-- Totals & Submit -->
+    <div id="cartFooter" class="p-4 border-t border-brand-border bg-white space-y-2 hidden">
+      <div class="flex justify-between text-sm text-brand-wood/80">
+        <span data-i18n="subtotal">المجموع الفرعي</span>
+        <span id="subtotalVal" class="font-bold">0 DA</span>
+      </div>
+      <div id="deliveryFeeRow" class="flex justify-between text-sm text-brand-wood/80">
+        <span data-i18n="deliveryFeeLabel">رسوم التوصيل</span>
+        <span class="font-bold text-brand-red">100 DA</span>
+      </div>
+      <div class="flex justify-between text-base font-black text-brand-wood pt-2 border-t border-brand-border">
+        <span data-i18n="total">الإجمالي</span>
+        <span id="totalVal" class="text-brand-red">0 DA</span>
+      </div>
+      <button onclick="submitOrder()" class="w-full mt-2 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2" data-i18n="sendWhatsapp">
+        إرسال الطلب عبر WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= ADMIN PANEL MODAL ================= -->
+  <div id="adminModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-brand-cream border border-brand-border rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Header -->
+      <div class="p-4 bg-brand-wood text-brand-cream flex items-center justify-between">
+        <h3 class="font-black text-base sm:text-lg flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full overflow-hidden bg-brand-cream border border-brand-flame/70 shadow-sm shrink-0 inline-block">
+            <img
+              src="Krem Zeminli Dar El Hatab Logosu_2.png"
+              alt="DAR EL HATAB Logo"
+              class="w-full h-full object-contain rounded-full"
+              onerror="this.onerror=null;this.src='https://placehold.co/80x80/C80D0B/FFFBF0?text=DH';"
+            />
+          </span>
+          <span data-i18n="adminTitle">لوحة التحكم – DAR EL HATAB</span>
+        </h3>
+        <button onclick="closeAdminModal()" class="p-2 rounded-xl hover:bg-white/10 font-bold">✕</button>
+      </div>
+
+      <!-- Login View -->
+      <div id="adminLogin" class="p-8 text-center space-y-4">
+        <div class="text-4xl">🔐</div>
+        <h4 class="font-bold text-lg" data-i18n="adminLoginTitle">تسجيل دخول الإدارة</h4>
+        <p class="text-xs text-brand-wood/65" data-i18n="adminPassHint">كلمة المرور الافتراضية للتجربة: <strong>1234</strong></p>
+        <input id="adminPass" type="password" onkeydown="if(event.key==='Enter') loginAdmin()" class="w-full max-w-xs mx-auto block px-4 py-2.5 rounded-xl bg-white border border-brand-border text-center font-bold outline-none focus:border-brand-red" placeholder="••••" />
+        <button onclick="loginAdmin()" class="px-8 py-2.5 rounded-xl bg-brand-red text-white font-bold text-sm hover:bg-brand-dark transition-colors" data-i18n="adminLoginBtn">دخول</button>
+      </div>
+
+      <!-- Dashboard View -->
+      <div id="adminDashboard" class="hidden flex-1 flex flex-col overflow-hidden">
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-3 p-4 bg-brand-sand border-b border-brand-border">
+          <div class="bg-white p-3 rounded-2xl border border-brand-border text-center">
+            <div class="text-xs text-brand-wood/65 font-semibold" data-i18n="statOrders">الطلبات</div>
+            <div id="statOrdersVal" class="text-xl font-black text-brand-red">0</div>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border border-brand-border text-center">
+            <div class="text-xs text-brand-wood/65 font-semibold" data-i18n="statRevenue">المبيعات</div>
+            <div id="statRevenueVal" class="text-lg sm:text-xl font-black text-emerald-700">0 DA</div>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border border-brand-border text-center">
+            <div class="text-xs text-brand-wood/65 font-semibold" data-i18n="statItems">الأصناف</div>
+            <div id="statItemsVal" class="text-xl font-black text-brand-wood">0</div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex border-b border-brand-border bg-white px-4">
+          <button onclick="switchAdminTab('orders')" id="tabOrdersBtn" class="px-4 py-3 text-sm font-bold border-b-2 border-brand-red text-brand-red" data-i18n="tabOrders">الطلبات</button>
+          <button onclick="switchAdminTab('menu')" id="tabMenuBtn" class="px-4 py-3 text-sm font-bold border-b-2 border-transparent text-brand-wood/60" data-i18n="tabMenu">إدارة المنيو</button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="flex-1 overflow-y-auto p-4">
+          <div id="adminOrdersView" class="space-y-3"></div>
+          <div id="adminMenuView" class="hidden space-y-4">
+            <!-- Add New Item Form -->
+            <div class="bg-brand-sand/80 p-3.5 rounded-2xl border border-brand-border grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <input id="newItemName" type="text" class="px-3 py-2 rounded-xl bg-white border border-brand-border text-xs outline-none" placeholder="اسم الصنف الجديد" />
+              <select id="newItemCat" class="px-3 py-2 rounded-xl bg-white border border-brand-border text-xs outline-none"></select>
+              <input id="newItemPrice" type="number" class="px-3 py-2 rounded-xl bg-white border border-brand-border text-xs outline-none" placeholder="السعر (DA)" />
+              <button onclick="addNewMenuItem()" class="py-2 rounded-xl bg-brand-red text-white text-xs font-bold hover:bg-brand-dark" data-i18n="addNewItem">+ إضافة صنف</button>
+            </div>
+            <div id="adminMenuList" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION LOGIC ================= -->
+  <script>
+    // ---------- I18N TRANSLATIONS (AR, FR, EN, TR) ----------
+    const i18n = {
+      ar: {
+        brandSub: 'دار الحطب',
+        heroBadge: 'فرن الحطب الأصيل • سيدي موسى، الجزائر',
+        tagline: 'بيتزا على نار الحطب… مذاق يصنع الفرق!',
+        ctaMenu: 'تصفح قائمة الطعام',
+        mapBtn: '📍 موقعنا على الخريطة',
+        saveBtn: '💾 حفظ جهة الاتصال',
+        shareBtn: '🔗 مشاركة البطاقة',
+        copyBtn: 'نسخ رابط الموقع',
+        cartBtn: 'السلة',
+        cartTitle: 'سلة الطلبات',
+        dineIn: 'تناول الطعام في المطعم',
+        dineInSub: 'أجواء عائلية دافئة',
+        takeaway: 'طلب خارجي',
+        takeawaySub: 'جاهز وساخن',
+        delivery: 'توصيل إلى المنزل – 100 دج',
+        deliverySub: 'سيدي موسى والمناطق المجاورة',
+        hoursTitle: 'أوقات العمل',
+        everyday: 'كل أيام الأسبوع',
+        menuTitle: 'قائمة الطعام',
+        menuSub: 'اختر أطباقك المفضلة وأضفها إلى السلة لإرسال الطلب عبر واتساب',
+        searchPlaceholder: 'ابحث عن بيتزا، بانوزو، تاكوس...',
+        allCat: 'الكل',
+        addBtn: '+ أضف',
+        addedToast: 'تمت الإضافة إلى السلة',
+        emptyCart: 'سلتك فارغة حالياً. أضف أصنافاً من القائمة!',
+        orderTypeLabel: 'نوع الطلب',
+        typeDelivery: 'توصيل (+100)',
+        typeTakeaway: 'طلب خارجي',
+        typeDinein: 'في المطعم',
+        namePh: 'الاسم الكامل *',
+        phonePh: 'رقم الهاتف (05/06/07...) *',
+        addrPh: 'العنوان / الحي (للتوصيل) *',
+        notesPh: 'ملاحظات إضافية (اختياري)',
+        privacyNote: 'تنبيه: تُرسل بيانات طلبك مباشرة إلى WhatsApp المطعم وتُحفظ محلياً في متصفحك لمتابعة السجل.',
+        subtotal: 'المجموع الفرعي',
+        deliveryFeeLabel: 'رسوم التوصيل',
+        total: 'الإجمالي',
+        sendWhatsapp: 'إرسال الطلب عبر WhatsApp',
+        currency: 'دج',
+        socialTitle: 'تابعنا على',
+        qrTitle: 'امسح الرمز لفتح البطاقة',
+        qrCaption: 'مرتبط برابط الصفحة الحالية',
+        copied: 'تم نسخ الرابط بنجاح',
+        validationErr: 'يرجى إدخال الاسم ورقم الهاتف والعنوان للتوصيل',
+        adminTitle: 'لوحة التحكم – DAR EL HATAB',
+        adminLoginTitle: 'تسجيل دخول الإدارة',
+        adminPassHint: 'كلمة المرور الافتراضية للتجربة: 1234',
+        adminLoginBtn: 'دخول',
+        wrongPass: 'كلمة المرور غير صحيحة',
+        statOrders: 'الطلبات',
+        statRevenue: 'المبيعات',
+        statItems: 'الأصناف',
+        tabOrders: 'الطلبات',
+        tabMenu: 'إدارة المنيو',
+        addNewItem: '+ إضافة صنف',
+        noOrders: 'لا توجد طلبات مسجلة بعد.',
+        cats: {
+          semi: 'سيمي بيتزا',
+          creme: 'بيتزا بصلصة الكريمة',
+          mega: 'ميغا بيتزا',
+          pizza: 'بيتزا',
+          panuozzo: 'بانوزو',
+          tacos: 'تاكوس غراتيني',
+          salads: 'سلطات',
+          poutine: 'بوتين',
+          burgers: 'برغر'
+        }
+      },
+      fr: {
+        brandSub: 'Pizza au feu de bois',
+        heroBadge: 'Four à bois authentique • Sidi Moussa, Algérie',
+        tagline: 'Pizza au feu de bois… un goût qui fait la différence !',
+        ctaMenu: 'Voir le menu',
+        mapBtn: '📍 Nous trouver',
+        saveBtn: '💾 Enregistrer le contact',
+        shareBtn: '🔗 Partager la carte',
+        copyBtn: 'Copier le lien',
+        cartBtn: 'Panier',
+        cartTitle: 'Votre panier',
+        dineIn: 'Sur place',
+        dineInSub: 'Ambiance chaleureuse',
+        takeaway: 'À emporter',
+        takeawaySub: 'Prêt et chaud',
+        delivery: 'Livraison à domicile – 100 DA',
+        deliverySub: 'Sidi Moussa et environs',
+        hoursTitle: 'Horaires',
+        everyday: 'Tous les jours',
+        menuTitle: 'Notre menu',
+        menuSub: 'Choisissez vos plats et commandez directement sur WhatsApp',
+        searchPlaceholder: 'Rechercher pizza, panuozzo, tacos...',
+        allCat: 'Tout',
+        addBtn: '+ Ajouter',
+        addedToast: 'Ajouté au panier',
+        emptyCart: 'Votre panier est vide.',
+        orderTypeLabel: 'Type de commande',
+        typeDelivery: 'Livraison (+100)',
+        typeTakeaway: 'À emporter',
+        typeDinein: 'Sur place',
+        namePh: 'Nom complet *',
+        phonePh: 'Téléphone (05/06/07...) *',
+        addrPh: 'Adresse / Quartier *',
+        notesPh: 'Notes supplémentaires (optionnel)',
+        privacyNote: 'Note : Vos données sont envoyées directement sur WhatsApp et enregistrées localement.',
+        subtotal: 'Sous-total',
+        deliveryFeeLabel: 'Frais de livraison',
+        total: 'Total',
+        sendWhatsapp: 'Commander via WhatsApp',
+        currency: 'DA',
+        socialTitle: 'Suivez-nous',
+        qrTitle: 'Scannez pour ouvrir la carte',
+        qrCaption: 'Lié à l’adresse actuelle',
+        copied: 'Lien copié avec succès',
+        validationErr: 'Veuillez saisir votre nom, téléphone et adresse',
+        adminTitle: 'Administration – DAR EL HATAB',
+        adminLoginTitle: 'Connexion Admin',
+        adminPassHint: 'Mot de passe par défaut : 1234',
+        adminLoginBtn: 'Connexion',
+        wrongPass: 'Mot de passe incorrect',
+        statOrders: 'Commandes',
+        statRevenue: 'Revenus',
+        statItems: 'Articles',
+        tabOrders: 'Commandes',
+        tabMenu: 'Gérer le menu',
+        addNewItem: '+ Ajouter',
+        noOrders: 'Aucune commande enregistrée.',
+        cats: {
+          semi: 'Nos semi pizza',
+          creme: 'Pizza base crème',
+          mega: 'Nos mega pizza',
+          pizza: 'Nos pizza',
+          panuozzo: 'Panuozzo',
+          tacos: 'Tacos gratinés',
+          salads: 'Salades',
+          poutine: 'Poutine',
+          burgers: 'Burgers'
+        }
+      },
+      en: {
+        brandSub: 'Wood-Fired Pizza',
+        heroBadge: 'Authentic Wood-Fired Oven • Sidi Moussa, Algeria',
+        tagline: 'Wood-fired pizza… a taste that makes the difference!',
+        ctaMenu: 'Explore Menu',
+        mapBtn: '📍 Find us on map',
+        saveBtn: '💾 Save Contact',
+        shareBtn: '🔗 Share Card',
+        copyBtn: 'Copy Site Link',
+        cartBtn: 'Cart',
+        cartTitle: 'Your Cart',
+        dineIn: 'Dine in',
+        dineInSub: 'Cozy family atmosphere',
+        takeaway: 'Takeaway',
+        takeawaySub: 'Hot & ready',
+        delivery: 'Home delivery – 100 DZD',
+        deliverySub: 'Sidi Moussa & nearby areas',
+        hoursTitle: 'Opening Hours',
+        everyday: 'Every day',
+        menuTitle: 'Our Menu',
+        menuSub: 'Select your favorite dishes and order directly via WhatsApp',
+        searchPlaceholder: 'Search pizza, panuozzo, tacos...',
+        allCat: 'All',
+        addBtn: '+ Add',
+        addedToast: 'Added to cart',
+        emptyCart: 'Your cart is empty.',
+        orderTypeLabel: 'Order Type',
+        typeDelivery: 'Delivery (+100)',
+        typeTakeaway: 'Takeaway',
+        typeDinein: 'Dine in',
+        namePh: 'Full Name *',
+        phonePh: 'Phone (05/06/07...) *',
+        addrPh: 'Address / District *',
+        notesPh: 'Additional notes (optional)',
+        privacyNote: 'Notice: Order details are sent directly to WhatsApp and stored locally in your browser.',
+        subtotal: 'Subtotal',
+        deliveryFeeLabel: 'Delivery Fee',
+        total: 'Total',
+        sendWhatsapp: 'Order via WhatsApp',
+        currency: 'DZD',
+        socialTitle: 'Follow Us',
+        qrTitle: 'Scan to open card',
+        qrCaption: 'Linked to current page URL',
+        copied: 'Link copied to clipboard',
+        validationErr: 'Please enter name, phone, and delivery address',
+        adminTitle: 'Admin Panel – DAR EL HATAB',
+        adminLoginTitle: 'Admin Login',
+        adminPassHint: 'Default demo password: 1234',
+        adminLoginBtn: 'Login',
+        wrongPass: 'Incorrect password',
+        statOrders: 'Orders',
+        statRevenue: 'Revenue',
+        statItems: 'Menu Items',
+        tabOrders: 'Orders',
+        tabMenu: 'Manage Menu',
+        addNewItem: '+ Add Item',
+        noOrders: 'No saved orders yet.',
+        cats: {
+          semi: 'Semi Pizza',
+          creme: 'Cream Base Pizza',
+          mega: 'Mega Pizza',
+          pizza: 'Classic Pizza',
+          panuozzo: 'Panuozzo',
+          tacos: 'Gratin Tacos',
+          salads: 'Salads',
+          poutine: 'Poutine',
+          burgers: 'Burgers'
+        }
+      },
+      tr: {
+        brandSub: 'Odun Ateşinde Pizza',
+        heroBadge: 'Orijinal Odun Fırını • Sidi Moussa, Cezayir',
+        tagline: 'Odun ateşinde pizza… fark yaratan lezzet!',
+        ctaMenu: 'Menüyü İncele',
+        mapBtn: '📍 Haritada Gör',
+        saveBtn: '💾 Kişiyi Kaydet',
+        shareBtn: '🔗 Kartı Paylaş',
+        copyBtn: 'Bağlantıyı Kopyala',
+        cartBtn: 'Sepet',
+        cartTitle: 'Sepetiniz',
+        dineIn: 'Restoranda yemek',
+        dineInSub: 'Sıcak aile ortamı',
+        takeaway: 'Gel-al',
+        takeawaySub: 'Sıcak ve hazır',
+        delivery: 'Eve teslimat – 100 DZD',
+        deliverySub: 'Sidi Moussa ve çevresi',
+        hoursTitle: 'Çalışma Saatleri',
+        everyday: 'Her gün',
+        menuTitle: 'Menümüz',
+        menuSub: 'Favori lezzetlerinizi seçin ve WhatsApp ile sipariş verin',
+        searchPlaceholder: 'Pizza, panuozzo, tacos ara...',
+        allCat: 'Tümü',
+        addBtn: '+ Ekle',
+        addedToast: 'Sepete eklendi',
+        emptyCart: 'Sepetiniz şu an boş.',
+        orderTypeLabel: 'Sipariş Türü',
+        typeDelivery: 'Teslimat (+100)',
+        typeTakeaway: 'Gel-al',
+        typeDinein: 'Restoranda',
+        namePh: 'Ad Soyad *',
+        phonePh: 'Telefon (05/06/07...) *',
+        addrPh: 'Adres / Mahalle *',
+        notesPh: 'Ek notlar (isteğe bağlı)',
+        privacyNote: 'Bilgi: Siparişiniz doğrudan WhatsApp’a gönderilir ve tarayıcınızda yerel olarak saklanır.',
+        subtotal: 'Ara Toplam',
+        deliveryFeeLabel: 'Teslimat Ücreti',
+        total: 'Toplam',
+        sendWhatsapp: 'WhatsApp ile Sipariş Ver',
+        currency: 'DZD',
+        socialTitle: 'Bizi Takip Edin',
+        qrTitle: 'Kartı açmak için tarayın',
+        qrCaption: 'Mevcut sayfa bağlantısı',
+        copied: 'Bağlantı kopyalandı',
+        validationErr: 'Lütfen ad, telefon ve teslimat adresi girin',
+        adminTitle: 'Yönetim Paneli – DAR EL HATAB',
+        adminLoginTitle: 'Yönetici Girişi',
+        adminPassHint: 'Varsayılan şifre: 1234',
+        adminLoginBtn: 'Giriş',
+        wrongPass: 'Hatalı şifre',
+        statOrders: 'Siparişler',
+        statRevenue: 'Gelir',
+        statItems: 'Ürünler',
+        tabOrders: 'Siparişler',
+        tabMenu: 'Menü Yönetimi',
+        addNewItem: '+ Ürün Ekle',
+        noOrders: 'Henüz kayıtlı sipariş yok.',
+        cats: {
+          semi: 'Semi Pizza',
+          creme: 'Kremalı Pizza',
+          mega: 'Mega Pizza',
+          pizza: 'Pizza',
+          panuozzo: 'Panuozzo',
+          tacos: 'Fırınlanmış Tacos',
+          salads: 'Salatalar',
+          poutine: 'Poutine',
+          burgers: 'Burgerler'
+        }
+      }
+    };
+
+    // ---------- INITIAL MENU DATA (Stored & editable in localStorage) ----------
+    const defaultMenu = [
+      // Semi Pizza
+      { id: 1, cat: 'semi', name: 'Margherita', price: 350, active: true },
+      { id: 2, cat: 'semi', name: 'Napolitaine', price: 400, active: true },
+      { id: 3, cat: 'semi', name: 'Poulet', price: 500, active: true },
+      { id: 4, cat: 'semi', name: 'Viande', price: 550, active: true },
+      { id: 5, cat: 'semi', name: 'Peperoni', price: 550, active: true },
+      { id: 6, cat: 'semi', name: 'Thon', price: 500, active: true },
+      { id: 7, cat: 'semi', name: 'Orientale', price: 550, active: true },
+      { id: 8, cat: 'semi', name: 'Regina', price: 500, active: true },
+      { id: 9, cat: 'semi', name: 'Fermmiere', price: 550, active: true },
+      { id: 10, cat: 'semi', name: 'Azzura', price: 550, active: true },
+      { id: 11, cat: 'semi', name: 'Pizza Dar El Hatab (Spéciale)', price: 650, active: true },
+      { id: 12, cat: 'semi', name: 'Végétarienne', price: 450, active: true },
+      // Pizza Base Crème
+      { id: 13, cat: 'creme', name: 'Pizza 04 fromages', price: 900, active: true },
+      { id: 14, cat: 'creme', name: 'Pizza la crema', price: 950, active: true },
+      { id: 15, cat: 'creme', name: 'Pizza saumon', price: 1200, active: true },
+      // Mega Pizza
+      { id: 16, cat: 'mega', name: 'Napolitaine', price: 1100, active: true },
+      { id: 17, cat: 'mega', name: 'Poulet', price: 1300, active: true },
+      { id: 18, cat: 'mega', name: 'Viande', price: 1400, active: true },
+      { id: 19, cat: 'mega', name: 'Peperoni', price: 1400, active: true },
+      { id: 20, cat: 'mega', name: 'Thon', price: 1300, active: true },
+      { id: 21, cat: 'mega', name: 'Orientale', price: 1400, active: true },
+      { id: 22, cat: 'mega', name: 'Regina', price: 1300, active: true },
+      { id: 23, cat: 'mega', name: 'Fermmiere', price: 1400, active: true },
+      { id: 24, cat: 'mega', name: 'Azzura', price: 1400, active: true },
+      { id: 25, cat: 'mega', name: 'Pizza Dar El Hatab (Spéciale)', price: 1600, active: true },
+      { id: 26, cat: 'mega', name: 'Végétarienne', price: 1200, active: true },
+      { id: 27, cat: 'mega', name: 'Pizza 04 fromages', price: 1450, active: true },
+      { id: 28, cat: 'mega', name: 'Pizza la crema', price: 1500, active: true },
+      { id: 29, cat: 'mega', name: 'Pizza saumon', price: 1800, active: true },
+      // Pizza
+      { id: 30, cat: 'pizza', name: 'Margherita', price: 550, active: true },
+      { id: 31, cat: 'pizza', name: 'Napolitaine', price: 650, active: true },
+      { id: 32, cat: 'pizza', name: 'Poulet', price: 800, active: true },
+      { id: 33, cat: 'pizza', name: 'Viande', price: 850, active: true },
+      { id: 34, cat: 'pizza', name: 'Peperoni', price: 850, active: true },
+      { id: 35, cat: 'pizza', name: 'Thon', price: 800, active: true },
+      { id: 36, cat: 'pizza', name: 'Orientale', price: 850, active: true },
+      { id: 37, cat: 'pizza', name: 'Regina', price: 800, active: true },
+      { id: 38, cat: 'pizza', name: 'Fermmiere', price: 850, active: true },
+      { id: 39, cat: 'pizza', name: 'Azzura', price: 850, active: true },
+      { id: 40, cat: 'pizza', name: 'Pizza Dar El Hatab (Spéciale)', price: 1000, active: true },
+      { id: 41, cat: 'pizza', name: 'Végétarienne', price: 700, active: true },
+      { id: 42, cat: 'pizza', name: 'Pizza 04 fromages', price: 900, active: true },
+      { id: 43, cat: 'pizza', name: 'Pizza la crema', price: 950, active: true },
+      { id: 44, cat: 'pizza', name: 'Pizza saumon', price: 1200, active: true },
+      // Panuozzo
+      { id: 45, cat: 'panuozzo', name: 'Poulet', price: 500, active: true },
+      { id: 46, cat: 'panuozzo', name: 'Viande', price: 550, active: true },
+      { id: 47, cat: 'panuozzo', name: '3 fromages', price: 500, active: true },
+      { id: 48, cat: 'panuozzo', name: 'Thon', price: 500, active: true },
+      { id: 49, cat: 'panuozzo', name: 'Dar El Hatab', price: 650, active: true },
+      // Tacos
+      { id: 50, cat: 'tacos', name: 'Tacos poulet gratiné', price: 650, active: true },
+      { id: 51, cat: 'tacos', name: 'Taco viande gratiné', price: 700, active: true },
+      { id: 52, cat: 'tacos', name: 'Tacos mixte gratiné', price: 750, active: true },
+      // Salades
+      { id: 53, cat: 'salads', name: 'Salade de poulet', price: 550, active: true },
+      { id: 54, cat: 'salads', name: 'Salade de thon', price: 500, active: true },
+      { id: 55, cat: 'salads', name: 'Salade de chou', price: 300, active: true },
+      // Poutine
+      { id: 56, cat: 'poutine', name: 'Poutine poulet', price: 650, active: true },
+      { id: 57, cat: 'poutine', name: 'Poutine viande', price: 700, active: true },
+      // Burgers
+      { id: 58, cat: 'burgers', name: 'Burger classique', price: 400, active: true },
+      { id: 59, cat: 'burgers', name: 'Chicken Burger', price: 450, active: true },
+      { id: 60, cat: 'burgers', name: 'Egg Burger', price: 450, active: true },
+      { id: 61, cat: 'burgers', name: 'Classique Double', price: 650, active: true }
+    ];
+
+    const CAT_KEYS = ['semi', 'creme', 'mega', 'pizza', 'panuozzo', 'tacos', 'salads', 'poutine', 'burgers'];
+    const DELIVERY_FEE = 100;
+    const WHATSAPP_NUMBER = '213559749390';
+
+    // ---------- STATE ----------
+    let lang = localStorage.getItem('deh_lang') || 'ar';
+    let menu = JSON.parse(localStorage.getItem('deh_menu') || 'null') || defaultMenu;
+    let cart = JSON.parse(localStorage.getItem('deh_cart') || '[]');
+    let orders = JSON.parse(localStorage.getItem('deh_orders') || '[]');
+    let activeCat = 'all';
+    let orderType = 'delivery';
+    let isAdminLoggedIn = false;
+
+    function saveState() {
+      localStorage.setItem('deh_menu', JSON.stringify(menu));
+      localStorage.setItem('deh_cart', JSON.stringify(cart));
+      localStorage.setItem('deh_orders', JSON.stringify(orders));
+    }
+
+    // ---------- TOAST HELPER ----------
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-4');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-4');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // ---------- LANGUAGE SWITCHING ----------
+    function setLang(l) {
+      lang = l;
+      localStorage.setItem('deh_lang', l);
+      const t = i18n[l];
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+
+      // Active pill highlight
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const isActive = btn.dataset.langBtn === l;
+        btn.className = isActive
+          ? 'lang-btn px-2.5 py-1 rounded-full text-xs font-black bg-brand-red text-white shadow-sm transition-all'
+          : 'lang-btn px-2.5 py-1 rounded-full text-xs font-bold text-brand-wood/75 hover:text-brand-red transition-all';
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+      });
+
+      // Placeholders
+      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+      document.getElementById('custName').placeholder = t.namePh;
+      document.getElementById('custPhone').placeholder = t.phonePh;
+      document.getElementById('custAddress').placeholder = t.addrPh;
+      document.getElementById('custNotes').placeholder = t.notesPh;
+
+      renderCategories();
+      renderMenu();
+      renderCart();
+      updateOrderTypeUI();
+      if (isAdminLoggedIn) {
+        renderAdminOrders();
+        renderAdminMenu();
+      }
+    }
+
+    // ---------- MENU RENDERING ----------
+    function renderCategories() {
+      const t = i18n[lang];
+      const container = document.getElementById('categoryTabs');
+      const allBtn = `<button onclick="selectCat('all')" class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all ${activeCat === 'all' ? 'bg-brand-red text-white border-brand-red shadow-md' : 'bg-white text-brand-wood border-brand-border hover:border-brand-red'}">${t.allCat}</button>`;
+      const catBtns = CAT_KEYS.map(k =>
+        `<button onclick="selectCat('${k}')" class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all ${activeCat === k ? 'bg-brand-red text-white border-brand-red shadow-md' : 'bg-white text-brand-wood border-brand-border hover:border-brand-red'}">${t.cats[k]}</button>`
+      ).join('');
+      container.innerHTML = allBtn + catBtns;
+
+      // Also update admin select
+      const sel = document.getElementById('newItemCat');
+      if (sel) {
+        sel.innerHTML = CAT_KEYS.map(k => `<option value="${k}">${t.cats[k]}</option>`).join('');
+      }
+    }
+
+    function selectCat(k) {
+      activeCat = k;
+      renderCategories();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const t = i18n[lang];
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const grid = document.getElementById('menuGrid');
+
+      const filtered = menu.filter(item => {
+        if (!item.active) return false;
+        if (activeCat !== 'all' && item.cat !== activeCat) return false;
+        if (q && !item.name.toLowerCase().includes(q) && !t.cats[item.cat].toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-brand-wood/60 font-semibold">—</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white border border-brand-border hover:border-brand-flame rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-sand text-brand-dark mb-1.5">${t.cats[item.cat]}</span>
+            <h3 class="font-bold text-brand-wood text-sm sm:text-base truncate">${item.name}</h3>
+            <div class="text-brand-red font-black text-base mt-1">${item.price} <span class="text-xs font-bold">${t.currency}</span></div>
+          </div>
+          <button onclick="addToCart(${item.id})" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-brand-red hover:bg-brand-dark text-white text-xs font-black shadow-sm transition-all active:scale-90">
+            ${t.addBtn}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // ---------- CART LOGIC ----------
+    function addToCart(id) {
+      const item = menu.find(m => m.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      saveState();
+      renderCart();
+      showToast(`${i18n[lang].addedToast}: ${item.name}`);
+    }
+
+    function updateQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveState();
+      renderCart();
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('cartOverlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function setOrderType(type) {
+      orderType = type;
+      updateOrderTypeUI();
+      renderCart();
+    }
+
+    function updateOrderTypeUI() {
+      document.querySelectorAll('.order-type-btn').forEach(btn => {
+        const isActive = btn.dataset.type === orderType;
+        btn.className = isActive
+          ? 'order-type-btn py-2 px-1 rounded-xl border border-brand-red bg-brand-red text-white text-xs font-black transition-all'
+          : 'order-type-btn py-2 px-1 rounded-xl border border-brand-border bg-white text-brand-wood text-xs font-bold hover:border-brand-red transition-all';
+      });
+      const addrInput = document.getElementById('custAddress');
+      if (addrInput) addrInput.style.display = orderType === 'delivery' ? 'block' : 'none';
+    }
+
+    function renderCart() {
+      const t = i18n[lang];
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartBadge').textContent = totalQty;
+
+      const itemsEl = document.getElementById('cartItems');
+      const checkoutEl = document.getElementById('checkoutSection');
+      const footerEl = document.getElementById('cartFooter');
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<div class="text-center py-10 text-brand-wood/60 text-sm font-semibold">${t.emptyCart}</div>`;
+        checkoutEl.classList.add('hidden');
+        footerEl.classList.add('hidden');
+        return;
+      }
+
+      checkoutEl.classList.remove('hidden');
+      footerEl.classList.remove('hidden');
+
+      itemsEl.innerHTML = cart.map(item => `
+        <div class="bg-white border border-brand-border rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-sm text-brand-wood truncate">${item.name}</div>
+            <div class="text-xs text-brand-red font-bold">${item.price * item.qty} ${t.currency}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-brand-sand hover:bg-brand-border font-black text-brand-wood">−</button>
+            <span class="w-6 text-center text-sm font-black">${item.qty}</span>
+            <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-brand-red hover:bg-brand-dark text-white font-black">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const fee = orderType === 'delivery' ? DELIVERY_FEE : 0;
+      document.getElementById('subtotalVal').textContent = `${subtotal} ${t.currency}`;
+      document.getElementById('deliveryFeeRow').style.display = fee > 0 ? 'flex' : 'none';
+      document.getElementById('totalVal').textContent = `${subtotal + fee} ${t.currency}`;
+    }
+
+    function submitOrder() {
+      const t = i18n[lang];
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+
+      if (!name || !phone || (orderType === 'delivery' && !address)) {
+        showToast(t.validationErr);
+        return;
+      }
+
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const fee = orderType === 'delivery' ? DELIVERY_FEE : 0;
+      const total = subtotal + fee;
+      const orderId = 'DH-' + String(Date.now()).slice(-5);
+
+      const orderRecord = {
+        id: orderId,
+        date: new Date().toLocaleString(),
+        name, phone, address, notes,
+        type: orderType,
+        items: [...cart],
+        total,
+        status: 'Pending'
+      };
+      orders.unshift(orderRecord);
+      cart = [];
+      saveState();
+      renderCart();
+      toggleCart(false);
+
+      const typeLabel = orderType === 'delivery' ? 'Livraison / توصيل' : orderType === 'takeaway' ? 'À emporter / طلب خارجي' : 'Sur place / في المطعم';
+      let msg = `🔥 *DAR EL HATAB – دار الحطب*\n`;
+      msg += `🆔 *Order:* ${orderId}\n`;
+      msg += `👤 *Name:* ${name}\n`;
+      msg += `📞 *Phone:* ${phone}\n`;
+      msg += `📦 *Type:* ${typeLabel}\n`;
+      if (orderType === 'delivery') msg += `📍 *Address:* ${address}\n`;
+      if (notes) msg += `📝 *Notes:* ${notes}\n`;
+      msg += `\n*Items:*\n`;
+      orderRecord.items.forEach(i => {
+        msg += `• ${i.name} x${i.qty} = ${i.price * i.qty} DA\n`;
+      });
+      if (fee > 0) msg += `\n🛵 Delivery: ${fee} DA`;
+      msg += `\n💰 *TOTAL: ${total} DA*`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener');
+      showToast(`${orderId} ✓`);
+    }
+
+    // ---------- ADMIN PANEL ----------
+    function openAdminModal() {
+      const m = document.getElementById('adminModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      if (isAdminLoggedIn) {
+        updateAdminStats();
+        renderAdminOrders();
+        renderAdminMenu();
+      }
+    }
+
+    function closeAdminModal() {
+      const m = document.getElementById('adminModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function loginAdmin() {
+      const pass = document.getElementById('adminPass').value;
+      if (pass === '1234') {
+        isAdminLoggedIn = true;
+        document.getElementById('adminLogin').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+        updateAdminStats();
+        renderAdminOrders();
+        renderAdminMenu();
+      } else {
+        showToast(i18n[lang].wrongPass);
+      }
+    }
+
+    function switchAdminTab(tab) {
+      const isOrders = tab === 'orders';
+      document.getElementById('adminOrdersView').classList.toggle('hidden', !isOrders);
+      document.getElementById('adminMenuView').classList.toggle('hidden', isOrders);
+      document.getElementById('tabOrdersBtn').className = isOrders
+        ? 'px-4 py-3 text-sm font-bold border-b-2 border-brand-red text-brand-red'
+        : 'px-4 py-3 text-sm font-bold border-b-2 border-transparent text-brand-wood/60';
+      document.getElementById('tabMenuBtn').className = !isOrders
+        ? 'px-4 py-3 text-sm font-bold border-b-2 border-brand-red text-brand-red'
+        : 'px-4 py-3 text-sm font-bold border-b-2 border-transparent text-brand-wood/60';
+    }
+
+    function updateAdminStats() {
+      document.getElementById('statOrdersVal').textContent = orders.length;
+      const rev = orders.reduce((s, o) => s + o.total, 0);
+      document.getElementById('statRevenueVal').textContent = `${rev} DA`;
+      document.getElementById('statItemsVal').textContent = menu.length;
+    }
+
+    function renderAdminOrders() {
+      const el = document.getElementById('adminOrdersView');
+      if (orders.length === 0) {
+        el.innerHTML = `<div class="text-center py-8 text-sm text-brand-wood/60">${i18n[lang].noOrders}</div>`;
+        return;
+      }
+      el.innerHTML = orders.map((o, idx) => `
+        <div class="bg-white border border-brand-border rounded-2xl p-3.5 text-xs space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-black text-brand-red">${o.id} • ${o.name}</span>
+            <select onchange="updateOrderStatus(${idx}, this.value)" class="px-2 py-1 rounded-lg bg-brand-sand border border-brand-border font-bold outline-none">
+              ${['Pending', 'Preparing', 'Ready', 'Delivered'].map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </div>
+          <div class="text-brand-wood/75">${o.phone} • ${o.type} ${o.address ? '• ' + o.address : ''}</div>
+          <div class="font-semibold text-brand-wood">${o.items.map(i => `${i.name} x${i.qty}`).join(', ')}</div>
+          <div class="font-black text-emerald-700">${o.total} DA <span class="text-brand-wood/40 font-normal ms-2">${o.date}</span></div>
+        </div>
+      `).join('');
+    }
+
+    function updateOrderStatus(idx, status) {
+      orders[idx].status = status;
+      saveState();
+      showToast(`${orders[idx].id} → ${status}`);
+    }
+
+    function renderAdminMenu() {
+      const t = i18n[lang];
+      const list = document.getElementById('adminMenuList');
+      list.innerHTML = menu.map(item => `
+        <div class="bg-white border border-brand-border rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0 flex-1">
+            <div class="font-bold truncate">${item.name}</div>
+            <div class="text-brand-wood/55">${t.cats[item.cat]}</div>
+          </div>
+          <input type="number" value="${item.price}" onchange="editItemPrice(${item.id}, this.value)" class="w-20 px-2 py-1 rounded-lg border border-brand-border text-center font-bold outline-none" />
+          <button onclick="toggleItemActive(${item.id})" class="px-2.5 py-1 rounded-lg font-bold ${item.active ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+            ${item.active ? 'ON' : 'OFF'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function editItemPrice(id, val) {
+      const item = menu.find(m => m.id === id);
+      if (item) {
+        item.price = Math.max(0, Number(val) || 0);
+        saveState();
+        renderMenu();
+      }
+    }
+
+    function toggleItemActive(id) {
+      const item = menu.find(m => m.id === id);
+      if (item) {
+        item.active = !item.active;
+        saveState();
+        renderMenu();
+        renderAdminMenu();
+      }
+    }
+
+    function addNewMenuItem() {
+      const name = document.getElementById('newItemName').value.trim();
+      const cat = document.getElementById('newItemCat').value;
+      const price = Number(document.getElementById('newItemPrice').value);
+      if (!name || !price) return;
+      menu.unshift({ id: Date.now(), cat, name, price, active: true });
+      saveState();
+      document.getElementById('newItemName').value = '';
+      document.getElementById('newItemPrice').value = '';
+      updateAdminStats();
+      renderMenu();
+      renderAdminMenu();
+      showToast('+ ' + name);
+    }
+
+    // ---------- UTILITIES (vCard, Share, Copy, Map, QR) ----------
+    function saveContact() {
+      const v = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:DAR EL HATAB – دار الحطب\r\nTEL;TYPE=WORK,VOICE:0559749390\r\nTEL;TYPE=WORK,VOICE:0792630603\r\nADR;TYPE=WORK:;;J35P+FGV;Sidi Moussa;;;Algeria\r\nURL:https://www.instagram.com/dar_el_hatab_/\r\nURL:https://www.facebook.com/profile.php?id=61597833579396\r\nEND:VCARD";
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([v], { type: 'text/vcard' }));
+      a.download = 'dar-el-hatab.vcf';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function copyLink() {
+      const tmp = document.createElement('textarea');
+      tmp.value = location.href;
+      document.body.appendChild(tmp);
+      tmp.select();
+      try { document.execCommand('copy'); showToast(i18n[lang].copied); } catch (e) {}
+      document.body.removeChild(tmp);
+    }
+
+    async function shareCard() {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'DAR EL HATAB – دار الحطب', text: i18n[lang].tagline, url: location.href });
+        } catch (e) {}
+      } else {
+        copyLink();
+      }
+    }
+
+    function initLinksAndQR() {
+      // Dynamic Google Maps search link
+      const mapEl = document.getElementById('mapLink');
+      mapEl.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('J35P+FGV, Sidi Moussa, Algeria');
+
+      // QR Code
+      const img = document.getElementById('qrImage');
+      const current = location.href;
+      if (location.protocol === 'file:') {
+        img.src = 'https://placehold.co/130x130/FFFBF0/C80D0B?text=QR';
+      } else {
+        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(current);
+      }
+    }
+
+    // ---------- BOOT ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      initLinksAndQR();
+      setLang(lang);
+    });
+  </script>
+</body>
+</html>
